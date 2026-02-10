@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABK Chat Online</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="loading-screen active">
+    <div class="loading-container">
+      <div class="loading-spinner">
+        <i class="fas fa-comments"></i>
+      </div>
+      <p>ABK Chat Loading...</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="header-top">
+          <h1>ABK Chat</h1>
+          <div class="header-icons">
+            <button id="btnTheme" class="icon-btn" title="Toggle theme">
+              <i class="fas fa-moon"></i>
+            </button>
+            <button id="btnMenu" class="icon-btn" title="Menu">
+              <i class="fas fa-ellipsis-v"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchChats" placeholder="Search or start new chat...">
+        </div>
+
+        <button id="btnNewChat" class="new-chat-btn">
+          <i class="fas fa-plus"></i>
+          New Chat
+        </button>
+      </div>
+
+      <div class="chats-list" id="chatsList">
+        <div class="empty-state">
+          <i class="fas fa-inbox"></i>
+          <p>No chats yet</p>
+          <small>Start a conversation to begin</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+      <!-- Empty Chat State -->
+      <div class="empty-chat-state" id="emptyChatState">
+        <div class="empty-chat-content">
+          <div class="logo-large">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h2>Welcome to ABK Chat</h2>
+          <p>Select a contact to start messaging or create a new chat</p>
+          <button id="btnStartChat" class="start-chat-btn">
+            <i class="fas fa-plus"></i>
+            Start New Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatArea">
+        <!-- Chat Header -->
+        <div class="chat-header" id="chatHeader">
+          <div class="chat-header-left">
+            <button class="back-btn" id="backBtn">
+              <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="chat-info">
+              <img id="chatUserImg" src="" alt="" class="avatar">
+              <div>
+                <h3 id="chatUserName">User Name</h3>
+                <small id="onlineStatus">offline</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-header-right">
+            <button class="icon-btn" title="Search">
+              <i class="fas fa-search"></i>
+            </button>
+            <button class="icon-btn" title="Call" id="btnCall">
+              <i class="fas fa-phone"></i>
+            </button>
+            <button class="icon-btn" title="Video Call" id="btnVideo">
+              <i class="fas fa-video"></i>
+            </button>
+            <button class="icon-btn" id="btnInfo" title="Contact Info">
+              <i class="fas fa-info-circle"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Messages Container -->
+        <div class="messages-container" id="messagesContainer">
+          <!-- Messages will be loaded here -->
+        </div>
+
+        <!-- Message Context Menu -->
+        <div class="message-menu" id="messageMenu">
+          <button class="menu-item" id="msgReact">
+            <i class="fas fa-smile"></i> React
+          </button>
+          <button class="menu-item" id="msgReply">
+            <i class="fas fa-reply"></i> Reply
+          </button>
+          <button class="menu-item" id="msgForward">
+            <i class="fas fa-share"></i> Forward
+          </button>
+          <button class="menu-item" id="msgEdit" style="display:none;">
+            <i class="fas fa-edit"></i> Edit
+          </button>
+          <button class="menu-item" id="msgDelete">
+            <i class="fas fa-trash"></i> Delete for me
+          </button>
+        </div>
+
+        <!-- Emoji Reactions Popup -->
+        <div class="emoji-reactions" id="emojiReactions">
+          <div class="emoji-picker">
+            <span class="reaction-emoji" data-emoji="👍">👍</span>
+            <span class="reaction-emoji" data-emoji="❤️">❤️</span>
+            <span class="reaction-emoji" data-emoji="😂">😂</span>
+            <span class="reaction-emoji" data-emoji="😮">😮</span>
+            <span class="reaction-emoji" data-emoji="😢">😢</span>
+            <span class="reaction-emoji" data-emoji="😡">😡</span>
+            <span class="reaction-emoji" data-emoji="🔥">🔥</span>
+            <span class="reaction-emoji" data-emoji="✨">✨</span>
+          </div>
+        </div>
+
+        <!-- Message Input -->
+        <div class="message-input-area">
+          <button class="attach-btn" id="btnAttach" title="Attach file">
+            <i class="fas fa-paperclip"></i>
+          </button>
+          <input type="file" id="fileInput" style="display: none;">
+
+          <div class="input-field">
+            <input 
+              type="text" 
+              id="messageInput" 
+              placeholder="Type a message... (Shift+Enter for new line)"
+              autocomplete="off"
+            >
+            <button class="emoji-btn" id="btnEmoji" title="Emoji">
+              <i class="fas fa-smile"></i>
+            </button>
+          </div>
+
+          <button class="send-btn" id="btnSend" title="Send">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Chat Modal -->
+  <div class="modal" id="newChatModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>New Chat</h2>
+        <button class="close-btn" id="closeNewChat">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-search">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchUsers" placeholder="Search users by name or username...">
+      </div>
+
+      <div class="users-list" id="usersList">
+        <!-- Users will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Info Modal -->
+  <div class="modal" id="contactModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Contact Info</h2>
+        <button class="close-btn" id="closeContact">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="contact-info">
+        <img id="contactAvatar" src="" alt="" class="avatar-large">
+        <h3 id="contactName">User Name</h3>
+        <p id="contactUsername" class="username">@username</p>
+        <p id="contactStatus" class="status">Online</p>
+
+        <div class="contact-actions">
+          <button class="action-btn">
+            <i class="fas fa-video"></i>
+            <span>Video Call</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-phone"></i>
+            <span>Voice Call</span>
+          </button>
+          <button class="action-btn">
+            <i class="fas fa-user-slash"></i>
+            <span>Block User</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Menu Modal -->
+  <div class="modal" id="profileModal">
+    <div class="modal-content modal-profile">
+      <div class="modal-header">
+        <h2>Profile</h2>
+        <button class="close-btn" id="closeProfile">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="profile-info">
+        <img id="profileAvatar" src="" alt="" class="avatar-large">
+        <h3 id="profileName">Your Name</h3>
+        <p id="profileEmail" class="email">your@email.com</p>
+
+        <div class="profile-actions">
+          <button class="action-btn secondary">
+            <i class="fas fa-image"></i>
+            <span>Change Photo</span>
+          </button>
+          <button class="action-btn secondary">
+            <i class="fas fa-edit"></i>
+            <span>Edit Profile</span>
+          </button>
+          <button class="action-btn secondary">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </button>
+          <button class="action-btn danger" id="btnLogout">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="chat.js"></script>
+</body>
+</html>
